@@ -23,10 +23,13 @@ export const loginUser = createAsyncThunk('auth/login', async (credentials, { re
   }
 })
 
-// The register endpoint does not return a token, so sign in right after.
+// Registering returns a JWT, so the user is signed in with a single request.
+// The fallback keeps things working against an older backend that returns only
+// the created user.
 export const registerUser = createAsyncThunk('auth/register', async (payload, { rejectWithValue }) => {
   try {
-    await registerRequest(payload)
+    const data = await registerRequest(payload)
+    if (data?.token) return data
     return await loginRequest({ email: payload.email, password: payload.password })
   } catch (err) {
     return rejectWithValue(errorMessage(err))

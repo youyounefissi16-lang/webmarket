@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { PackageSearch, RefreshCw, ServerCrash } from 'lucide-react'
+import { PackageSearch, Plus, RefreshCw, ServerCrash } from 'lucide-react'
 import { useDispatch, useSelector } from 'react-redux'
 import './App.css'
 import Header from './components/Header'
@@ -8,9 +8,10 @@ import CategoryBar from './components/CategoryBar'
 import ProductCard from './components/ProductCard'
 import CartDrawer from './components/CartDrawer'
 import AuthModal from './components/AuthModal'
+import ProductFormModal from './components/ProductFormModal'
 import Footer from './components/Footer'
 import { CATEGORIES } from './data/products'
-import { setCategory, setSearch } from './store/uiSlice'
+import { openAuth, openProductForm, setCategory, setSearch } from './store/uiSlice'
 import { fetchProducts } from './store/productsSlice'
 
 export default function App() {
@@ -20,8 +21,11 @@ export default function App() {
   const sort = useSelector((state) => state.ui.sort)
   const theme = useSelector((state) => state.ui.theme)
   const { items, status, error, usingFallback } = useSelector((state) => state.products)
+  const mutationError = useSelector((state) => state.products.mutationError)
   const authOpen = useSelector((state) => state.ui.authOpen)
   const authMode = useSelector((state) => state.ui.authMode)
+  const token = useSelector((state) => state.auth.token)
+  const productForm = useSelector((state) => state.ui.productForm)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -65,6 +69,38 @@ export default function App() {
 
       <main className="container main" id="products">
         <CategoryBar />
+
+        <div className="manage-bar">
+          <span className="manage-hint muted">
+            {token
+              ? 'Signed in — add, edit or delete any product in the catalog.'
+              : 'Sign in to add, edit or delete products.'}
+          </span>
+          {token ? (
+            <button
+              type="button"
+              className="btn-ghost btn-sm"
+              onClick={() => dispatch(openProductForm())}
+            >
+              <Plus size={16} /> Add product
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="btn-ghost btn-sm"
+              onClick={() => dispatch(openAuth('login'))}
+            >
+              Sign in
+            </button>
+          )}
+        </div>
+
+        {mutationError && !productForm.open && (
+          <div className="api-banner error-banner" role="alert">
+            <ServerCrash size={18} />
+            <span>{mutationError}</span>
+          </div>
+        )}
 
         {usingFallback && (
           <div className="api-banner" role="status">
@@ -140,7 +176,14 @@ export default function App() {
       <Footer />
 
       <CartDrawer />
-      <AuthModal key={authOpen ? authMode : 'closed'} />
+      <AuthModal key={authOpen ? authMode : 'auth-closed'} />
+      <ProductFormModal
+        key={
+          productForm.open
+            ? `${productForm.mode}-${productForm.product?.id ?? 'new'}`
+            : 'product-form-closed'
+        }
+      />
     </div>
   )
 }

@@ -1,0 +1,6 @@
+rate-limit-1           401 Unauthorized
+rate-limit-2           401 Unauthorized
+rate-limit-3           401 Unauthorized
+rate-limit-4           401 Unauthorized
+rate-limit-5           401 Unauthorized
+rate-limit-6           429 Too Many Requests

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>POST http://localhost:3000/api/auth/login — 429</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; background: #eef1f5;
+         font: 14px/1.55 system-ui, "Segoe UI", Roboto, sans-serif; color: #1f2328; }
+  .page { max-width: 900px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .dot { width: 30px; height: 30px; border-radius: 8px; background: #ff6c37; }
+  h1 { font-size: 17px; margin: 0; letter-spacing: -.2px; }
+  .meta { color: #656d76; font-size: 12px; margin: 0 0 20px 40px; }
+  .card { background: #fff; border: 1px solid #d8dee4; border-radius: 10px;
+          box-shadow: 0 1px 3px rgba(0,0,0,.06); overflow: hidden; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+         padding: 14px 18px; border-bottom: 1px solid #d8dee4; background: #fbfcfd; }
+  .method { font-weight: 800; font-size: 12px; letter-spacing: .6px;
+            color: #fff; background: #8250df; border-radius: 5px; padding: 3px 8px; }
+  .method.GET { background: #1a7f37; }
+  .method.POST { background: #bf8700; }
+  .method.PUT { background: #0969da; }
+  .method.DELETE { background: #cf222e; }
+  code.url { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px;
+             color: #24292f; word-break: break-all; }
+  .status { margin-left: auto; font-weight: 700; font-size: 12px;
+            border-radius: 999px; padding: 4px 11px; }
+  .status.ok { color: #1a7f37; background: #dafbe1; }
+  .status.err { color: #cf222e; background: #ffebe9; }
+  .body { padding: 6px 18px 18px; }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .9px;
+       color: #656d76; margin: 16px 0 6px; }
+  pre { margin: 0; background: #f6f8fa; border: 1px solid #d8dee4; border-radius: 7px;
+        padding: 11px 13px; font-family: ui-monospace, Consolas, monospace;
+        font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+  ul.tests { margin: 8px 0 0; padding-left: 20px; color: #1a7f37; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 4px; font-size: 12.5px; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #eaeef2; }
+  th { color: #656d76; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; }
+  td.bad { color: #cf222e; font-weight: 700; }
+  footer { color: #8b949e; font-size: 11px; margin-top: 14px; text-align: center; }
+</style></head>
+<body><div class="page">
+  <div class="brand"><div class="dot"></div>
+    <h1>WebMarket API — TD-TP 4 evidence</h1>
+  </div>
+  <p class="meta">Postman collection run (newman) · 2026-11-29 22:43:28 UTC</p>
+
+  <div class="card">
+    <div class="bar">
+      <span class="method POST">POST</span>
+      <code class="url">http://localhost:3000/api/auth/login</code>
+      <span class="status err">429 Too Many Requests</span>
+    </div>
+    <div class="body">
+      <h2>Request headers</h2>
+      <pre>{
+  "Content-Type": "application/json"
+}</pre>
+      <h2>Request body</h2><pre>{
+  "email": "rate.limit@example.com",
+  "password": "wrong-password"
+}</pre>
+      <h2>Login attempts (same IP, 15-minute window)</h2>
+  <table><thead><tr><th>Attempt</th><th>Result</th></tr></thead><tbody><tr><td>Attempt 1</td><td class="">401 undefined</td></tr><tr><td>Attempt 2</td><td class="">401 undefined</td></tr><tr><td>Attempt 3</td><td class="">401 undefined</td></tr><tr><td>Attempt 4</td><td class="">401 undefined</td></tr><tr><td>Attempt 5</td><td class="">401 undefined</td></tr><tr><td>Attempt 6</td><td class="bad">429 undefined</td></tr></tbody></table>
+      <h2>Response body</h2>
+      <pre>{
+  "message": "Too many login attempts, please try again later."
+}</pre>
+      <h2>Tests</h2><ul class="tests"><li>the 6th login in 15 minutes returns 429</li></ul>
+    </div>
+  </div>
+
+  <footer>Source: backend/postman/WebMarket.postman_collection.json · API: http://localhost:3000/api</footer>
+</div></body></html>

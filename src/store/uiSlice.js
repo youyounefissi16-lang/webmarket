@@ -15,6 +15,7 @@ const uiSlice = createSlice({
     cartOpen: false,
     authOpen: false,
     authMode: 'login',
+    productForm: { open: false, mode: 'create', product: null },
     theme: getInitialTheme(),
   },
   reducers: {
@@ -46,6 +47,17 @@ const uiSlice = createSlice({
     setAuthMode(state, action) {
       state.authMode = action.payload === 'register' ? 'register' : 'login'
     },
+    openProductForm(state, action) {
+      const product = action.payload ?? null
+      state.productForm = {
+        open: true,
+        mode: product ? 'edit' : 'create',
+        product,
+      }
+    },
+    closeProductForm(state) {
+      state.productForm = { open: false, mode: 'create', product: null }
+    },
   },
 })
 
@@ -59,6 +71,8 @@ export const {
   openAuth,
   closeAuth,
   setAuthMode,
+  openProductForm,
+  closeProductForm,
 } = uiSlice.actions
 
 export default uiSlice.reducer

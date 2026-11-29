@@ -27,7 +27,9 @@ export async function register(req, res, next) {
       passwordHash,
     })
 
+    // Sign the user in right away so the client does not need a second request.
     res.status(201).json({
+      token: signToken(user._id),
       user: { id: user._id, name: user.name, email: user.email },
     })
   } catch (err) {

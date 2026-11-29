@@ -1,7 +1,8 @@
-# WebMarket Backend — TD-TP 3 (WAMD Module)
+# WebMarket Backend — TD-TP 3 + TD-TP 4 (WAMD Module)
 
-**Student:** youcef
-**Course:** ENSTA — SS/IA, First Semester 2026 — Module: WAMD — TD-TP 3
+**Student:** Nefissi Mohamed Youcef
+**Course:** ENSTA — SS/IA, First Semester 2026 — Module: WAMD — TD-TP 3 (API) and
+TD-TP 4 (full-stack integration)
 
 ## Application description
 
@@ -48,7 +49,7 @@ only with this API — never directly with the database.
 ### Authentication
 | Method | Endpoint | Access | Purpose | Success |
 |---|---|---|---|---|
-| POST | `/api/auth/register` | Public | Register a new user | 201 |
+| POST | `/api/auth/register` | Public | Register a new user, returns a JWT | 201 |
 | POST | `/api/auth/login` | Public (rate limited) | Authenticate, returns a JWT | 200 |
 
 ### Products
@@ -68,11 +69,12 @@ Errors are consistent JSON: `{ "message": "..." }` with status codes
 ## JWT authentication mechanism
 
 1. The user registers with a name, email, and password. The password is hashed with
-   bcrypt before being stored.
+   bcrypt before being stored, and the API immediately signs a token so registration
+   also signs the user in.
 2. On login, the server verifies the credentials against the stored hash and, on
    success, signs a JSON Web Token (HS256) containing the user id with the
-   `JWT_SECRET` environment variable. It returns the token and the public user
-   data: `{ "token": "...", "user": { "id", "name", "email" } }`.
+   `JWT_SECRET` environment variable. Both endpoints return the token and the public
+   user data: `{ "token": "...", "user": { "id", "name", "email" } }`.
 3. The client sends the token with protected requests in the header:
    `Authorization: Bearer <JWT_TOKEN>`.
 4. The `requireAuth` middleware extracts the token, verifies its signature and
@@ -120,10 +122,10 @@ npm start        # API on http://localhost:3000
 # or: npm run dev (auto-reload with --watch)
 ```
 
-## Optional: connecting the React frontend (TD-TP 2)
+## Connecting the React frontend (TD-TP 4)
 
-The frontend in the repository root consumes this API (login/register and the
-product list). It is optional for this lab.
+The frontend in the repository root consumes this API end to end: product list,
+registration, login, and authenticated create/update/delete of products.
 
 1. Copy the root `.env.example` to `.env` if you need a non-default API URL
    (`VITE_API_URL`, default `http://localhost:3000/api`).
@@ -133,6 +135,10 @@ product list). It is optional for this lab.
    products and shows a "Showing sample data" banner with a retry button.
 
 ## API testing checklist (Postman / Thunder Client)
+
+Import `postman/WebMarket.postman_collection.json` and
+`postman/WebMarket.postman_environment.json`. The login request stores the JWT in the
+`token` collection variable and the create request stores the new id in `productId`.
 
 **Authentication**
 - [ ] Register a new user → 201
@@ -169,6 +175,7 @@ implements JWT authentication only.
 backend/
 ├── .env.example
 ├── README.md
+├── postman/                    # collection + environment for TD-TP 4
 ├── seed.js
 └── src/
     ├── server.js               # entry point
